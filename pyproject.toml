@@ -1,0 +1,10 @@
+[project]
+name = "oura-ring-stats"
+version = "0.1.0"
+description = "Minimal Oura API fetch script"
+requires-python = ">=3.10"
+dependencies = [
+  "python-dotenv>=1.0.0",
+  "requests>=2.32.0",
+]
+
