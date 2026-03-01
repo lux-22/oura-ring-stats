@@ -1,5 +1,6 @@
 from datetime import date, timedelta
 import os
+from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
@@ -24,10 +25,14 @@ def scores_by_day(payload: dict) -> dict[str, int]:
 
 
 def main() -> None:
-    load_dotenv()
+    env_path = Path("~/.config/oura/.env").expanduser()
+    if not env_path.exists():
+        raise SystemExit(f"Missing env file: {env_path}")
+
+    load_dotenv(dotenv_path=env_path)
     token = os.getenv("OURA_API_TOKEN")
     if not token:
-        raise SystemExit("Missing OURA_API_TOKEN. Add it to .env")
+        raise SystemExit(f"Missing OURA_API_TOKEN in {env_path}")
 
     end_date = date.today()
     start_date = end_date - timedelta(days=6)
