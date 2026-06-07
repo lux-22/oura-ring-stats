@@ -25,7 +25,7 @@ def scores_by_day(payload: dict) -> dict[str, int]:
 
 
 def main() -> None:
-    env_path = Path("~/.config/oura/.env").expanduser()
+    env_path = Path("/root/.config/oura/.env").expanduser()
     if not env_path.exists():
         raise SystemExit(f"Missing env file: {env_path}")
 
